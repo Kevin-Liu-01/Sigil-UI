@@ -57,8 +57,8 @@ const FOOTER_COLS = [
 
 const SOCIAL_LINKS = [
   { icon: <BrandLogo name="github" />, href: "https://github.com/Kevin-Liu-01/sigil-ui", label: "GitHub" },
-  { icon: <BrandLogo name="x" />, href: "https://x.com/kevinliu_01", label: "X" },
-  { icon: <BrandLogo name="linkedin" />, href: "https://linkedin.com/in/kevinliu01", label: "LinkedIn" },
+  { icon: <BrandLogo name="x" />, href: "https://x.com/kevskgs", label: "X" },
+  { icon: <BrandLogo name="linkedin" />, href: "https://www.linkedin.com/in/kevin-liu-princeton", label: "LinkedIn" },
 ];
 
 const FOOTER_ICONS = { Product: <Box />, Packages: <Package />, Community: <MessageSquare />, Resources: <BookOpen />, Company: <Building2 /> };
@@ -85,7 +85,7 @@ export function LandingFooter({ fullBleed = false }: { fullBleed?: boolean }) {
       </div>
       <div className="sigil-landing-footer-bottom">
         <span>&copy; 2026 Sigil UI. MIT License.</span>
-        <span>Built by <a href="https://kevinliu.me">Kevin Liu</a></span>
+        <span><a href="https://www.kevinliu.studio">Kevin Liu</a></span>
       </div>
     </SigilSection>
   );

@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     "base ui primitives",
     "open source ui",
   ],
-  authors: [{ name: "Kevin Liu", url: "https://kevinliu.me" }],
+  authors: [{ name: "Kevin Liu", url: "https://www.kevinliu.studio" }],
   creator: "Kevin Liu",
   category: "technology",
   metadataBase: new URL("https://sigil.kevinliu.studio"),
@@ -72,6 +72,9 @@ export const metadata: Metadata = {
   },
 };
 
+// The Person on www.kevinliu.studio has this @id, so search engines read one author across Kevin's sites.
+const KEVIN = { "@id": "https://www.kevinliu.studio/#kevin" };
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -81,7 +84,20 @@ const jsonLd = {
       name: "Sigil UI",
       url: "https://sigil.kevinliu.studio",
       description: SIGIL_ONE_LINER,
+      author: KEVIN,
+      creator: KEVIN,
       publisher: { "@id": "https://sigil.kevinliu.studio/#organization" },
+    },
+    {
+      "@type": "Person",
+      ...KEVIN,
+      name: "Kevin Liu",
+      url: "https://www.kevinliu.studio",
+      sameAs: [
+        "https://github.com/Kevin-Liu-01",
+        "https://x.com/kevskgs",
+        "https://www.linkedin.com/in/kevin-liu-princeton",
+      ],
     },
     {
       "@type": "Organization",
@@ -93,13 +109,9 @@ const jsonLd = {
       sameAs: [
         "https://github.com/Kevin-Liu-01/sigil-ui",
         "https://www.npmjs.com/org/sigil-ui",
-        "https://x.com/kevinliu",
+        "https://x.com/kevskgs",
       ],
-      founder: {
-        "@type": "Person",
-        name: "Kevin Liu",
-        url: "https://kevinliu.me",
-      },
+      founder: KEVIN,
     },
     {
       "@type": "SoftwareApplication",
