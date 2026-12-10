@@ -152,7 +152,7 @@ Switching presets changes ALL 519 tokens at once — visual identity AND structu
 
 ### Custom Preset Rule (MANDATORY)
 
-**Every custom preset MUST populate ALL 33 token categories and ALL fields.**
+**Every custom preset populates all 33 token categories and all fields.**
 
 The canonical template is `packages/presets/src/_template.ts`. It contains every
 field from `SigilTokens` (~519 fields across 33 categories) with sensible defaults.
@@ -299,7 +299,7 @@ without cookies or authentication and use an image content type.
 2. If everything → sigil preset <name>
 3. If specific tokens → edit the token CSS file with :root { --s-*: value; }
 4. If a full custom aesthetic → sigil preset create, then edit the preset file
-5. NEVER edit component files for visual changes
+5. Never edit component files for visual changes
 6. npx @sigil-ui/cli doctor after changes
 ```
 
@@ -349,30 +349,9 @@ Read the relevant skill file before starting a task:
 | Author an animated scene file | `skills/sigil-scene/SKILL.md` |
 | Look up a CLI command | `skills/sigil-cli/SKILL.md` |
 
-### Taste Skills (user-level, anti-slop framework)
+### Taste Skills (Cursor only)
 
-Imported from [github.com/Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill). These are user-level Cursor skills at `~/.cursor/skills/taste-*/SKILL.md` that auto-trigger based on the task description. The core enforcement rule is `.cursor/rules/taste-enforcement.mdc` (always applied).
-
-| Task | Skill |
-|------|-------|
-| General anti-slop frontend (default) | `taste-core` |
-| GPT/Codex stricter variant (Python RNG, AIDA, GSAP) | `taste-gpt` |
-| Image-first design then implementation | `taste-image-to-code` |
-| Audit existing UI for generic patterns + targeted fixes | `taste-redesign` |
-| Calm, expensive, double-bezel cards, spring physics | `taste-soft` |
-| Output completeness (ban placeholders/truncation) | `taste-output` |
-| Editorial monochrome, muted pastels, bento grids | `taste-minimalist` |
-| Swiss typography, CRT terminals, rigid grids | `taste-brutalist` |
-| Generate Google Stitch-compatible DESIGN.md | `taste-stitch` |
-| Generate web section reference images | `taste-imagegen-web` |
-| Generate mobile screen + flow images | `taste-imagegen-mobile` |
-| Generate brand-kit overview images (logos, palette, mockups) | `taste-brandkit` |
-
-**Selection guide for visual-style skills:**
-- `taste-soft` -> default for premium SaaS, marketing pages, Linear/Vercel-tier polish
-- `taste-minimalist` -> Notion/workspace-style document UI, pure editorial
-- `taste-brutalist` -> data dashboards, terminals, technical/declassified-blueprint feel
-- `taste-core` -> any frontend task where no specific style is requested
+Cursor sessions also load the user-level `taste-*` skills from [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (`~/.cursor/skills/taste-*/SKILL.md`), which trigger from the task; `.cursor/rules/taste-enforcement.mdc` is always applied.
 
 When in doubt, the Sigil-specific design system rules in `.cursor/rules/sigil-design-system.mdc` and `.cursor/rules/taste-enforcement.mdc` take precedence over individual taste skills, since they enforce the token consumption pattern (`var(--s-*)`) Sigil requires.
 
